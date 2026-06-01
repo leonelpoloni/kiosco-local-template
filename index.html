@@ -1,0 +1,2702 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kiosco San Martín</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #fff8f0;
+      color: #2c2c2c;
+    }
+
+    header {
+      background: linear-gradient(135deg, #d62828, #f77f00);
+      color: white;
+      padding: 30px 18px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-size: 1rem;
+      opacity: 0.95;
+    }
+
+    .contenedor {
+      width: 92%;
+      max-width: 1100px;
+      margin: 24px auto;
+    }
+
+    .hero {
+      background: white;
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 20px;
+      align-items: stretch;
+      margin-bottom: 26px;
+    }
+
+.hero-logo-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(135deg, #1a1a1a, #ff7a18);
+  border-radius: 20px;
+  min-height: 280px;
+
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  overflow: hidden;
+  padding: 20px;
+}
+
+.hero-logo-box img {
+  width: 100%;
+  max-width: 260px;
+  max-height: 260px;
+  object-fit: contain;
+  display: block;
+  border-radius: 14px;
+  margin: 0 auto;
+}
+       .hero-logo-placeholder {
+      text-align: center;
+      color: #8b1e1e;
+      line-height: 1.6;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    .hero-box {
+      background: #fff1d6;
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .hero-box h3 {
+      color: #b22222;
+      margin-bottom: 4px;
+      text-align: center;
+    }
+
+    .hero-box p {
+      line-height: 1.6;
+      margin-bottom: 0;
+      text-align: center;
+    }
+
+    .galeria-kiosco {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .foto-kiosco-item {
+      background: #fff8f0;
+      border-radius: 14px;
+      overflow: hidden;
+      min-height: 130px;
+      border: 1px solid #f4d7ab;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .foto-kiosco-item img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .foto-kiosco-vacia {
+      color: #b26b00;
+      text-align: center;
+      padding: 12px;
+      font-size: 0.92rem;
+      line-height: 1.4;
+    }
+
+    .titulo-seccion {
+      font-size: 1.6rem;
+      margin: 28px 0 16px;
+      color: #b22222;
+    }
+
+    .boton-desplegable {
+      width: 100%;
+      background: white;
+      color: #b22222;
+      border: none;
+      border-radius: 18px;
+      padding: 18px 22px;
+      font-size: 1.45rem;
+      font-weight: bold;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      margin: 10px 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .boton-desplegable span {
+      font-size: 1rem;
+      color: #8b1e1e;
+    }
+
+    .contenido-desplegable {
+      display: none;
+      margin-bottom: 24px;
+    }
+
+    .contenido-desplegable.abierto {
+      display: block;
+    }
+
+    .categorias,
+    .destacados,
+    .productos-dia-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .card,
+    .producto-dia-card {
+      background: white;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      transition: 0.2s;
+    }
+
+    .card:hover,
+    .destacado-card:hover,
+    .producto-dia-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .categoria-icono {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .card h3,
+    .producto-dia-card h3 {
+      margin-bottom: 10px;
+      color: #8b1e1e;
+      font-size: 1.35rem;
+    }
+
+    .card p,
+    .producto-dia-card p {
+      line-height: 1.6;
+      font-size: 0.96rem;
+      margin-bottom: 10px;
+    }
+
+    .producto-dia-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+.producto-dia-imagen {
+  width: 100%;
+  height: 380px;
+  background: #f5f5f5;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.producto-dia-imagen img {
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+    .producto-dia-sin-imagen {
+      width: 100%;
+      height: 260px;
+      background: linear-gradient(180deg, #fffdf9 0%, #f7efe4 100%);
+      border: 1px dashed #f1d7b8;
+      border-radius: 14px;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      color: #9a6a2f;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .producto-dia-precio {
+      margin-top: auto;
+    }
+
+    .producto-dia-inputs {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .producto-dia-foto-box {
+      display: grid;
+      grid-template-columns: 1fr 150px;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .producto-dia-preview-box {
+      background: #fff;
+      border: 1px dashed #d9b98a;
+      border-radius: 12px;
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 8px;
+      text-align: center;
+      color: #8a6a42;
+      font-size: 0.84rem;
+      line-height: 1.4;
+    }
+
+    .producto-dia-preview-box img {
+      width: 100%;
+      height: 104px;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+      border-radius: 8px;
+    }
+    .mini-lista {
+      margin-top: 10px;
+      padding-left: 18px;
+    }
+
+    .mini-lista li {
+      margin-bottom: 6px;
+      line-height: 1.5;
+    }
+
+    .etiqueta {
+      display: inline-block;
+      background: #ffe8a3;
+      color: #6a4b00;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+      font-weight: bold;
+    }
+
+    .destacado-card {
+      background: white;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      border-left: 6px solid #f77f00;
+      transition: 0.2s;
+    }
+
+    .destacado-card h3 {
+      color: #8b1e1e;
+      margin-bottom: 8px;
+      font-size: 1.25rem;
+    }
+
+    .destacado-card p {
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .frase-extra {
+      font-weight: bold;
+      color: #d62828;
+      margin-top: 8px;
+    }
+
+    .producto-dia-precio {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #d62828;
+      margin-top: 10px;
+    }
+
+    .producto-dia-detalle {
+      color: #555;
+      font-size: 0.92rem;
+      min-height: 40px;
+    }
+
+    .contacto {
+      background: white;
+      border-radius: 18px;
+      padding: 24px;
+      margin: 30px 0;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+
+    .contacto p {
+      margin: 10px 0;
+      line-height: 1.6;
+    }
+
+    footer {
+      background: #8b1e1e;
+      color: white;
+      text-align: center;
+      padding: 18px;
+      margin-top: 30px;
+    }
+
+    .whatsapp-flotante {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #25d366;
+      color: white;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 1.6rem;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+      z-index: 999;
+    }
+
+    .admin-vista-stock,
+    .vista-ventas-dia {
+      display: none;
+      background: white;
+      border-radius: 18px;
+      padding: 24px;
+      margin: 30px 0;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+
+    .admin-vista-stock h3,
+    .vista-ventas-dia h3 {
+      color: #8b1e1e;
+      margin-bottom: 12px;
+    }
+
+    .stock-item,
+    .venta-item {
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+
+    .stock-item:last-child,
+    .venta-item:last-child {
+      border-bottom: none;
+    }
+
+    .resumen-total-ventas {
+      margin-top: 18px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #d62828;
+      text-align: right;
+    }
+
+    .modal-fondo {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.75);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-caja {
+      background: white;
+      border-radius: 16px;
+      padding: 22px;
+      width: 100%;
+      max-width: 390px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+      text-align: center;
+      margin: auto;
+    }
+
+    .modal-caja.grande {
+      max-width: 980px;
+      text-align: left;
+    }
+
+    .modal-caja h2,
+    .modal-caja h3 {
+      color: #8b1e1e;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .modal-caja input,
+    .modal-caja textarea,
+    .modal-caja select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+
+    .modal-caja textarea {
+      resize: vertical;
+    }
+
+    .btn-admin {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    .btn-amarillo {
+      background: #ffd166;
+      color: #3a2a00;
+    }
+
+    .btn-naranja {
+      background: #f77f00;
+      color: white;
+    }
+
+    .btn-verde {
+      background: #25d366;
+      color: white;
+    }
+
+    .btn-rojo {
+      background: #d62828;
+      color: white;
+    }
+
+    .btn-gris {
+      background: #666;
+      color: white;
+    }
+
+    .ayuda-stock,
+    .ayuda-fotos,
+    .ayuda-promos,
+    .ayuda-productos,
+    .ayuda-ventas {
+      text-align: left;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      margin-bottom: 12px;
+      color: #444;
+    }
+
+    .editor-categorias-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 10px;
+    }
+
+    .editor-categoria-box,
+    .editor-fotos-box,
+    .editor-promos-box,
+    .editor-productos-box,
+    .editor-ventas-box {
+      background: #fff8f0;
+      border: 1px solid #eee;
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .editor-categoria-box h4,
+    .editor-fotos-box h4,
+    .editor-promos-box h4,
+    .editor-productos-box h4,
+    .editor-ventas-box h4 {
+      color: #8b1e1e;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .editor-categoria-box label,
+    .editor-fotos-box label,
+    .editor-promos-box label,
+    .editor-productos-box label,
+    .editor-ventas-box label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #5a2a2a;
+      font-size: 0.92rem;
+    }
+
+    .editor-categoria-box textarea {
+      min-height: 110px;
+    }
+
+    .stock-filas,
+    .promos-filas,
+    .fotos-filas,
+    .productos-dia-filas,
+    .ventas-dia-filas {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stock-fila,
+    .promo-fila,
+    .foto-fila,
+    .producto-dia-fila,
+    .venta-dia-fila {
+      display: grid;
+      gap: 8px;
+      align-items: center;
+      background: #fff8f0;
+      border: 1px solid #eee;
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .stock-fila {
+  grid-template-columns: 1.5fr 1.2fr 1.1fr 1fr 1fr 1.1fr 1fr auto;
+}
+
+    .promo-fila {
+      grid-template-columns: 1.1fr 1.5fr 2fr auto;
+    }
+
+    .foto-fila {
+      grid-template-columns: 1.5fr 2fr auto;
+    }
+
+    .producto-dia-fila {
+      grid-template-columns: 1.2fr 0.9fr 1.5fr 1.2fr auto;
+    }
+
+    .venta-dia-fila {
+  grid-template-columns: 2.2fr 2fr 0.9fr 1fr auto;
+}
+
+    .stock-total-preview,
+.venta-info-stock {
+  background: #fff;
+  border: 1px dashed #d9b98a;
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #6b4b1f;
+  min-height: 68px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-direction: column;
+}
+
+    .venta-info-stock.vacio {
+      color: #999;
+      font-style: italic;
+    }
+
+    .stock-fila input,
+    .promo-fila input,
+    .promo-fila textarea,
+    .foto-fila input,
+    .foto-fila textarea,
+    .producto-dia-fila input,
+    .producto-dia-fila textarea,
+    .venta-dia-fila input {
+      margin-bottom: 0;
+    }
+
+    .promo-fila textarea,
+    .foto-fila textarea,
+    .producto-dia-fila textarea {
+      min-height: 44px;
+    }
+
+    .btn-eliminar-fila {
+      background: #d62828;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .acciones-inline {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .acciones-inline .btn-admin {
+      width: auto;
+      min-width: 180px;
+      margin-bottom: 0;
+    }
+
+  .vista-previa-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fff;
+  border: 1px dashed #ccc;
+  border-radius: 12px;
+  padding: 10px;
+  min-height: 180px;
+  margin-bottom: 10px;
+}
+
+.vista-previa-logo img {
+  width: 100%;
+  max-width: 280px;
+  max-height: 280px;
+  object-fit: contain;
+  display: block;
+  border-radius: 10px;
+  margin: 0 auto;
+}
+    .trigger-empleadas {
+      opacity: 1;
+color: red;  
+      font-size: 16px;
+      user-select: none;
+      cursor: pointer;
+      margin-top: 14px;
+      display: inline-block;
+    }
+
+    
+@media (max-width: 800px) {
+.hero {
+  grid-template-columns: 1fr;
+}
+
+.hero-logo-box,
+.hero-box {
+  min-height: auto;
+}
+
+.hero-logo-box {
+  padding: 20px;
+}
+
+.hero-logo-box img {
+  max-height: 140px;
+}
+
+.cartel-kiosco {
+  min-height: 220px;
+}
+
+  .producto-dia-card {
+    padding: 10px;
+  }
+
+  .producto-dia-imagen {
+    height: auto;
+    width: 100%;
+    margin: 0;
+  }
+
+  .producto-dia-imagen img {
+    width: 100% !important;
+    height: auto !important;
+    display: block;
+
+  }
+
+}
+      .stock-fila,
+      .promo-fila,
+      .foto-fila,
+      .producto-dia-fila,
+      .venta-dia-fila,
+      .producto-dia-foto-box {
+        grid-template-columns: 1fr;
+      }
+
+      .acciones-inline .btn-admin {
+        width: 100%;
+      }
+
+      .galeria-kiosco {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .galeria-kiosco {
+        grid-template-columns: 1fr;
+      }
+    }
+.animacion-kiosco {
+  text-align: center;
+  padding: 20px;
+}
+
+.animacion-kiosco h3 {
+  color: #b22222;
+  font-size: 1.4rem;
+  animation: fadeTexto 3s infinite;
+}
+
+@keyframes fadeTexto {
+  0% {opacity: 0;}
+  50% {opacity: 1;}
+  100% {opacity: 0;}
+}
+.cartel-kiosco {
+  position: relative;
+  width: 100%;
+  max-width: 600px;   /* MÁS ANGOSTO */
+  min-height: 200px;  /* MÁS CHICO */
+  border-radius: 20px;
+  overflow: hidden;
+
+  background: radial-gradient(circle at top, #ffddb0 0%, #ffb347 30%, #d62828 65%, #7f1d1d 100%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 20px auto; /* CENTRADO */
+
+  box-shadow:
+    0 0 15px rgba(255, 160, 60, 0.7),
+    0 0 25px rgba(214, 40, 40, 0.5),
+    inset 0 0 20px rgba(255,255,255,0.2);
+
+  border: 2px solid rgba(255, 240, 210, 0.6);
+}
+.cartel-brillo {
+  position: absolute;
+  inset: -30%;
+  background: linear-gradient(
+    120deg,
+    transparent 20%,
+    rgba(255,255,255,0.10) 35%,
+    rgba(255,255,255,0.38) 50%,
+    rgba(255,255,255,0.10) 65%,
+    transparent 80%
+  );
+  animation: pasarBrillo 4.5s linear infinite;
+}
+
+.cartel-contenido {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 24px;
+  width: 100%;
+}
+
+.siglas-girando {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 18px;
+  position: relative;
+  animation: girarSiglas 10s linear infinite;
+}
+
+.siglas-girando span {
+  position: absolute;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #fff7e6;
+  background: radial-gradient(circle, #ffcc80 0%, #f77f00 45%, #d62828 100%);
+  box-shadow:
+    0 0 8px rgba(255, 211, 120, 0.9),
+    0 0 20px rgba(255, 120, 0, 0.7),
+    0 0 32px rgba(214, 40, 40, 0.55);
+  text-shadow: 0 0 8px rgba(255,255,255,0.7);
+}
+
+.siglas-girando span:nth-child(1) {
+  top: 0;
+  left: 33px;
+}
+
+.siglas-girando span:nth-child(2) {
+  bottom: 8px;
+  left: 0;
+}
+
+.siglas-girando span:nth-child(3) {
+  bottom: 8px;
+  right: 0;
+}
+
+.titulo-cartel {
+  font-size: 2rem;
+  margin: 0 0 10px;
+  color: #fff7e8;
+  letter-spacing: 1px;
+  text-shadow:
+    0 0 6px rgba(255,255,255,0.7),
+    0 0 16px rgba(255,180,90,0.9),
+    0 0 26px rgba(214,40,40,0.7);
+}
+
+.subtitulo-cartel {
+  font-size: 1rem;
+  color: #fff4d6;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 10px rgba(255,180,90,0.6);
+}
+
+@keyframes girarSiglas {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pasarBrillo {
+  0% { transform: translateX(-35%) rotate(12deg); }
+  100% { transform: translateX(35%) rotate(12deg); }
+}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>el chiro</h1>
+
+    <p id="adminTrigger" style="font-size: 12px; opacity: 0.5; cursor: pointer; user-select: none;">
+      .
+    </p>
+
+    <p>Golosinas, bebidas, regalería, librería y mucho más</p>
+  </header>
+
+  <div class="contenedor">
+  <div class="hero-box">
+  <div class="cartel-kiosco">
+    <div class="cartel-brillo"></div>
+    <div class="cartel-contenido">
+      <div class="siglas-girando">
+        <span>E</span>
+        <span>C</span>
+        <span>★</span>
+      </div>
+      <h3 class="titulo-cartel">El Chiro</h3>
+      <p class="subtitulo-cartel">Abierto • Ofertas • Productos del día</p>
+    </div>
+  </div>
+</div>
+
+
+    <button id="btnToggleCategorias" class="boton-desplegable" onclick="toggleCategorias()">
+      <strong>Categorías</strong>
+      <span id="textoToggleCategorias">Mostrar menú completo ▼</span>
+    </button>
+
+    <div id="contenidoCategorias" class="contenido-desplegable">
+      <section class="categorias">
+        <div class="card">
+          <div class="categoria-icono">🍬</div>
+          <h3 id="tituloCat1">Golosinas</h3>
+          <p id="descCat1">Una selección de las golosinas más buscadas y consumidas.</p>
+          <ul class="mini-lista" id="listaCat1">
+            <li>Alfajores</li>
+            <li>Chocolates</li>
+            <li>Caramelos</li>
+            <li>Chupetines</li>
+            <li>Gomitas</li>
+            <li>Galletitas dulces</li>
+            <li>Turrones</li>
+            <li>Confites</li>
+            <li>Obleas</li>
+            <li>Snacks dulces</li>
+          </ul>
+          <p class="frase-extra">Y mucho más...</p>
+        </div>
+
+        <div class="card">
+          <div class="categoria-icono">🥤</div>
+          <h3 id="tituloCat2">Bebidas</h3>
+          <p id="descCat2">Las bebidas más vendidas del kiosco para todos los días.</p>
+          <ul class="mini-lista" id="listaCat2">
+            <li>Gaseosas</li>
+            <li>Aguas saborizadas</li>
+            <li>Agua mineral</li>
+            <li>Jugos</li>
+            <li>Energizantes</li>
+            <li>Isotónicas</li>
+            <li>Tés fríos</li>
+            <li>Bebidas en lata</li>
+            <li>Bebidas chicas</li>
+            <li>Bebidas familiares</li>
+          </ul>
+          <p class="frase-extra">Y mucho más...</p>
+        </div>
+
+        <div class="card">
+          <div class="categoria-icono">🎁</div>
+          <h3 id="tituloCat3">Regalería</h3>
+          <p id="descCat3">Opciones para fechas especiales, detalles y pequeños regalos.</p>
+          <ul class="mini-lista" id="listaCat3">
+            <li>Peluches</li>
+            <li>Tazas</li>
+            <li>Llaveros</li>
+            <li>Tarjetas</li>
+            <li>Globos</li>
+            <li>Souvenirs</li>
+            <li>Accesorios</li>
+            <li>Envoltorios</li>
+            <li>Detalles temáticos</li>
+            <li>Regalos pequeños</li>
+          </ul>
+          <p class="frase-extra">Y mucho más...</p>
+        </div>
+
+        <div class="card">
+          <div class="categoria-icono">📚</div>
+          <h3 id="tituloCat4">Librería</h3>
+          <p id="descCat4">Artículos escolares y de uso diario para estudiar o trabajar.</p>
+          <ul class="mini-lista" id="listaCat4">
+            <li>Cuadernos</li>
+            <li>Lapiceras</li>
+            <li>Lápices</li>
+            <li>Gomas</li>
+            <li>Resaltadores</li>
+            <li>Correctores</li>
+            <li>Reglas</li>
+            <li>Carpetas</li>
+            <li>Hojas</li>
+            <li>Útiles varios</li>
+          </ul>
+          <p class="frase-extra">Y mucho más...</p>
+        </div>
+      </section>
+    </div>
+
+    <h2 class="titulo-seccion">Productos del día</h2>
+
+    <section class="productos-dia-grid" id="productosDiaPublicos">
+      <div class="producto-dia-card">
+        <span class="etiqueta">Hoy</span>
+        <h3>Producto del día</h3>
+        <p class="producto-dia-detalle">Acá se van a mostrar los productos con sus precios actualizados.</p>
+        <div class="producto-dia-precio">$ 0</div>
+      </div>
+    </section>
+
+    <h2 class="titulo-seccion">Promociones diarias</h2>
+
+    <section class="destacados" id="seccionDestacados">
+      <div class="destacado-card">
+        <span class="etiqueta">Destacado</span>
+        <h3>Combo merienda</h3>
+        <p>Ideal para mostrar un combo o una promoción elegida por la dueña del kiosco.</p>
+        <p>Ejemplo: alfajor + bebida + golosina.</p>
+      </div>
+
+      <div class="destacado-card">
+        <span class="etiqueta">Temporada</span>
+        <h3>Especial escolar</h3>
+        <p>Perfecto para destacar productos útiles en épocas de clases o promociones de librería.</p>
+      </div>
+
+      <div class="destacado-card">
+        <span class="etiqueta">Recomendado</span>
+        <h3>Regalo rápido</h3>
+        <p>Espacio pensado para mostrar un producto o combo que se venda mucho y convenga remarcar.</p>
+      </div>
+    </section>
+
+    <section class="contacto">
+      <h2 class="titulo-seccion">Contacto</h2>
+      <p>WhatsApp queda disponible solo para consultas, información y envío de comprobantes.</p>
+
+      <span id="empleadasTrigger" class="trigger-empleadas">.</span>
+    </section>
+
+    <section id="stockAdminVista" class="admin-vista-stock">
+      <h2 class="titulo-seccion">Stock interno</h2>
+      <h3>Vista privada de la dueña</h3>
+      <div id="listaStockAdmin"></div>
+      <div class="acciones-inline">
+        <button type="button" id="btnVolverDesdeStockPrivado" onclick="cerrarVistaStockPrivado()" class="btn-admin btn-rojo" style="display:none;">Volver</button>
+      </div>
+    </section>
+
+    <section id="ventasDiaVista" class="vista-ventas-dia">
+      <h2 class="titulo-seccion">Ventas del día</h2>
+      <h3>Vista privada de empleadas</h3>
+      <div id="listaVentasDia"></div>
+      <div id="totalVentasDia" class="resumen-total-ventas">Total del día: $ 0</div>
+      <div class="acciones-inline">
+        <button type="button" id="btnVolverDesdeVentasPrivadas" onclick="cerrarVistaVentasPrivadas()" class="btn-admin btn-rojo" style="display:none;">Volver</button>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>© 2026 El chiro</p>
+  </footer>
+
+  <a class="whatsapp-flotante" href="https://wa.me/5493584394182?text=Hola%2C%20quiero%20hacer%20una%20consulta" target="_blank" aria-label="WhatsApp">
+    ✆
+  </a>
+
+ 
+<!-- PANEL ADMIN -->
+<div id="panelAdmin" class="modal-fondo">
+  <div class="modal-caja">
+    <h3>Panel privado</h3>
+
+    <input id="emailAdmin" type="email" placeholder="Email" />
+    <input id="passwordAdmin" type="password" placeholder="Contraseña" />
+
+    <button onclick="verificarAdmin()" class="btn-admin btn-verde">Entrar</button>
+
+    <p id="errorAdmin" style="color:red; font-size:12px; display:none;">
+      Email o contraseña incorrectos
+    </p>
+  </div>
+</div>
+
+<!-- PANEL ADMIN OPCIONES -->
+<div id="adminOpciones" class="modal-fondo">
+  <div class="modal-caja">
+    <h2>Panel Admin</h2>
+
+    <button onclick="mostrarEditorCategorias()" class="btn-admin btn-amarillo">
+      Editar categorías
+    </button>
+
+    <button onclick="mostrarEditorLogoFotos()" class="btn-admin btn-naranja">
+      Editar logo
+    </button>
+
+    <button onclick="mostrarEditorProductosDia()" class="btn-admin btn-verde">
+      Productos del día
+    </button>
+
+    <button onclick="mostrarEditorPromociones()" class="btn-admin btn-amarillo">
+      Promociones
+    </button>
+
+    <button onclick="cerrarPanelAdmin()" class="btn-admin btn-rojo">
+      Cerrar
+    </button>
+  </div>
+</div>
+
+<!-- EDITOR DE CATEGORIAS -->
+<div id="panelCategorias" class="modal-fondo">
+    <div class="modal-caja grande">
+      <h2>Editar categorías</h2>
+
+      <div class="editor-categorias-grid">
+        <div class="editor-categoria-box">
+          <h4>Categoría 1</h4>
+          <label for="tituloCat1Edit">Nombre</label>
+          <input id="tituloCat1Edit" type="text" />
+
+          <label for="descCat1Edit">Descripción</label>
+          <textarea id="descCat1Edit"></textarea>
+
+          <label for="listaCat1Edit">Lista (un producto por línea)</label>
+          <textarea id="listaCat1Edit"></textarea>
+        </div>
+
+        <div class="editor-categoria-box">
+          <h4>Categoría 2</h4>
+          <label for="tituloCat2Edit">Nombre</label>
+          <input id="tituloCat2Edit" type="text" />
+
+          <label for="descCat2Edit">Descripción</label>
+          <textarea id="descCat2Edit"></textarea>
+
+          <label for="listaCat2Edit">Lista (un producto por línea)</label>
+          <textarea id="listaCat2Edit"></textarea>
+        </div>
+
+        <div class="editor-categoria-box">
+          <h4>Categoría 3</h4>
+          <label for="tituloCat3Edit">Nombre</label>
+          <input id="tituloCat3Edit" type="text" />
+
+          <label for="descCat3Edit">Descripción</label>
+          <textarea id="descCat3Edit"></textarea>
+
+          <label for="listaCat3Edit">Lista (un producto por línea)</label>
+          <textarea id="listaCat3Edit"></textarea>
+        </div>
+
+        <div class="editor-categoria-box">
+          <h4>Categoría 4</h4>
+          <label for="tituloCat4Edit">Nombre</label>
+          <input id="tituloCat4Edit" type="text" />
+
+          <label for="descCat4Edit">Descripción</label>
+          <textarea id="descCat4Edit"></textarea>
+
+          <label for="listaCat4Edit">Lista (un producto por línea)</label>
+          <textarea id="listaCat4Edit"></textarea>
+        </div>
+      </div>
+
+      <div class="acciones-inline">
+        <button onclick="guardarCategoriasDesdeFormulario()" class="btn-admin btn-verde">Guardar categorías</button>
+        <button onclick="cerrarPanelCategorias()" class="btn-admin btn-rojo">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDITOR LOGO -->
+  <div id="panelLogoFotos" class="modal-fondo">
+    <div class="modal-caja grande">
+      <h2>Editar logo solamente</h2>
+
+      <div class="editor-fotos-box">
+        <h4>Logo del kiosco</h4>
+
+        <div class="ayuda-fotos">
+          Podés elegir una imagen desde la compu o desde el celular.
+        </div>
+
+        <label for="logoKioscoInput">Seleccionar logo</label>
+        <input id="logoKioscoInput" type="file" accept="image/*" onchange="cargarLogoDesdeArchivo(event)" />
+
+        <div class="vista-previa-logo" id="vistaPreviaLogo">
+          <span style="color:#777;">Todavía no hay logo cargado</span>
+        </div>
+      </div>
+
+      <div class="acciones-inline">
+        <button onclick="guardarLogoFotos()" class="btn-admin btn-verde">Guardar logo</button>
+        <button onclick="cerrarPanelLogoFotos()" class="btn-admin btn-rojo">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDITOR PRODUCTOS DEL DIA -->
+  <div id="panelProductosDia" class="modal-fondo">
+    <div class="modal-caja grande">
+      <h2>Editar productos del día</h2>
+
+      <div class="ayuda-productos">
+        Acá cargás hasta 10 productos con nombre, precio, detalle breve y foto para mostrarlos en la pantalla principal. Se actualizan en tiempo real.
+      </div>
+
+      <div id="productosDiaFilas" class="productos-dia-filas"></div>
+
+      <div class="acciones-inline">
+        <button onclick="agregarFilaProductoDia()" class="btn-admin btn-amarillo">Agregar producto</button>
+        <button onclick="guardarProductosDia()" class="btn-admin btn-verde">Guardar productos del día</button>
+        <button onclick="cerrarPanelProductosDia()" class="btn-admin btn-rojo">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDITOR PROMOCIONES -->
+  <div id="panelPromociones" class="modal-fondo">
+    <div class="modal-caja grande">
+      <h2>Editar promociones diarias</h2>
+
+      <div class="ayuda-promos">
+        Cargá promociones como productos destacados. Una fila por promoción.
+      </div>
+
+      <div id="promosFilas" class="promos-filas"></div>
+
+      <div class="acciones-inline">
+        <button onclick="agregarFilaPromo()" class="btn-admin btn-amarillo">Agregar promoción</button>
+        <button onclick="guardarPromociones()" class="btn-admin btn-verde">Guardar promociones</button>
+        <button onclick="cerrarPanelPromociones()" class="btn-admin btn-rojo">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STOCK -->
+  <div id="panelStock" class="modal-fondo">
+    <div class="modal-caja grande">
+      <h2>Carga de stock</h2>
+
+      <div class="ayuda-stock">
+        Cargá cada producto en su fila. Podés agregar y borrar filas fácilmente.
+      </div>
+
+      <div id="stockFilas" class="stock-filas"></div>
+
+      <div class="acciones-inline">
+        <button onclick="agregarFilaStock()" class="btn-admin btn-amarillo">Agregar otra fila</button>
+        <button onclick="guardarStockMasivo()" class="btn-admin btn-verde">Guardar stock</button>
+        <button onclick="cerrarPanelStock()" class="btn-admin btn-rojo">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL EMPLEADAS -->
+  <div id="panelEmpleadas" class="modal-fondo">
+    <div class="modal-caja grande">
+      <h2>Cargar ventas del día</h2>
+
+      <div class="ayuda-ventas">
+        Cargá lo que se vende durante el día. Cada fila suma al total del día en tiempo real.
+      </div>
+
+      <div id="ventasDiaFilas" class="ventas-dia-filas"></div>
+
+      <div class="acciones-inline">
+        <div class="acciones-inline">
+  <button onclick="guardarVentasDia()" class="btn-admin btn-verde">Guardar ventas</button>
+</div>
+
+<div class="acciones-inline">
+  <button onclick="agregarFilaVentaDia()" class="btn-admin btn-amarillo">Agregar venta</button>
+</div>
+
+<div class="acciones-inline">
+  <button onclick="verVentasPrivadas()" class="btn-admin btn-naranja">Ver total del día</button>
+</div>
+
+<div class="acciones-inline">
+  <button onclick="vaciarVentasDelDia()" class="btn-admin btn-gris">Vaciar día</button>
+</div>
+
+<div class="acciones-inline">
+  <button onclick="mostrarCargaStockDesdeEmpleadas()" class="btn-admin btn-naranja">Cargar stock</button>
+</div>
+
+<div class="acciones-inline">
+  <button onclick="verStockPrivadoDesdeEmpleadas()" class="btn-admin btn-verde">Ver stock privado</button>
+</div>
+
+<div class="acciones-inline">
+  <button onclick="cerrarPanelEmpleadas()" class="btn-admin btn-rojo">Cerrar</button>
+</div>  </div>
+  </div>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCjX2ofYYJPGZGFZ8TcVRI5nNYw-9MSWuk",
+      authDomain: "kiosco-supermercado.firebaseapp.com",
+      projectId: "kiosco-supermercado",
+      storageBucket: "kiosco-supermercado.firebasestorage.app",
+      messagingSenderId: "285207156101",
+      appId: "1:285207156101:web:8197c063d107dfbe58a0ec"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    var firestoreDB = firebase.firestore();
+var auth = firebase.auth();
+
+    let clicksAdmin = 0;
+    let clicksEmpleadas = 0;
+    let modoAdminActivo = false;
+
+    let unsubscribeStock = null;
+    let unsubscribeCategorias = null;
+    let unsubscribeVisual = null;
+    let unsubscribePromos = null;
+    let unsubscribeProductosDia = null;
+    let unsubscribeVentasDia = null;
+
+    let logoBase64Temporal = "";
+    let volverAPanelEmpleadasDesdeStock = false;
+    let volverAPanelEmpleadasDesdeVistaStock = false;
+    let volverAPanelEmpleadasDesdeVistaVentas = false;
+
+    document.getElementById("adminTrigger").addEventListener("click", () => {
+      clicksAdmin++;
+
+      if (clicksAdmin >= 5) {
+        abrirLoginAdmin();
+        clicksAdmin = 0;
+      }
+    });
+
+    document.getElementById("empleadasTrigger").addEventListener("click", () => {
+      clicksEmpleadas++;
+
+      if (clicksEmpleadas >= 4) {
+        document.getElementById("panelEmpleadas").style.display = "flex";
+        clicksEmpleadas = 0;
+        prepararPanelVentasDia();
+      }
+    });
+
+    function toggleCategorias() {
+      const contenido = document.getElementById("contenidoCategorias");
+      const texto = document.getElementById("textoToggleCategorias");
+
+      if (contenido.classList.contains("abierto")) {
+        contenido.classList.remove("abierto");
+        texto.innerText = "Mostrar menú completo ▼";
+      } else {
+        contenido.classList.add("abierto");
+        texto.innerText = "Ocultar menú completo ▲";
+      }
+    }
+
+    function abrirLoginAdmin() {
+      document.getElementById("errorAdmin").style.display = "none";
+      document.getElementById("errorAdmin").innerText = "Email o contraseña incorrectos";
+      document.getElementById("emailAdmin").value = "";
+      document.getElementById("passwordAdmin").value = "";
+      document.getElementById("adminOpciones").style.display = "none";
+      document.getElementById("panelAdmin").style.display = "flex";
+    }
+
+    function verificarAdmin() {
+      const email = document.getElementById("emailAdmin").value.trim();
+      const password = document.getElementById("passwordAdmin").value;
+      const errorAdmin = document.getElementById("errorAdmin");
+
+      errorAdmin.style.display = "none";
+      errorAdmin.innerText = "Email o contraseña incorrectos";
+
+      if (!email || !password) {
+        errorAdmin.innerText = "Completá email y contraseña";
+        errorAdmin.style.display = "block";
+        return;
+      }
+
+      auth.signInWithEmailAndPassword(email, password)
+        .then(() => {
+          errorAdmin.style.display = "none";
+          document.getElementById("emailAdmin").value = "";
+          document.getElementById("passwordAdmin").value = "";
+          document.getElementById("panelAdmin").style.display = "none";
+          document.getElementById("adminOpciones").style.display = "flex";
+          modoAdminActivo = true;
+        })
+        .catch((error) => {
+          console.error("Error login admin:", error);
+          errorAdmin.innerText = "Email o contraseña incorrectos";
+          errorAdmin.style.display = "block";
+        });
+    }
+
+    function cerrarPanelAdmin() {
+      document.getElementById("panelAdmin").style.display = "none";
+      document.getElementById("adminOpciones").style.display = "none";
+      document.getElementById("errorAdmin").style.display = "none";
+      document.getElementById("errorAdmin").innerText = "Email o contraseña incorrectos";
+      document.getElementById("emailAdmin").value = "";
+      document.getElementById("passwordAdmin").value = "";
+      modoAdminActivo = false;
+    }
+
+    function cerrarPanelCategorias() {
+      document.getElementById("panelCategorias").style.display = "none";
+      if (modoAdminActivo) {
+        document.getElementById("adminOpciones").style.display = "flex";
+      }
+    }
+
+    function cerrarPanelStock() {
+      document.getElementById("panelStock").style.display = "none";
+
+      if (volverAPanelEmpleadasDesdeStock) {
+        volverAPanelEmpleadasDesdeStock = false;
+        document.getElementById("panelEmpleadas").style.display = "flex";
+        prepararPanelVentasDia();
+        return;
+      }
+
+      if (modoAdminActivo) {
+        document.getElementById("adminOpciones").style.display = "flex";
+      }
+    }
+
+    function cerrarPanelLogoFotos() {
+      document.getElementById("panelLogoFotos").style.display = "none";
+      if (modoAdminActivo) {
+        document.getElementById("adminOpciones").style.display = "flex";
+      }
+    }
+
+    function cerrarPanelPromociones() {
+      document.getElementById("panelPromociones").style.display = "none";
+      if (modoAdminActivo) {
+        document.getElementById("adminOpciones").style.display = "flex";
+      }
+    }
+
+    function cerrarPanelProductosDia() {
+      document.getElementById("panelProductosDia").style.display = "none";
+      if (modoAdminActivo) {
+        document.getElementById("adminOpciones").style.display = "flex";
+      }
+    }
+
+    function cerrarPanelEmpleadas() {
+      document.getElementById("panelEmpleadas").style.display = "none";
+    }
+
+    function mostrarCargaStockDesdeEmpleadas() {
+      volverAPanelEmpleadasDesdeStock = true;
+      document.getElementById("panelEmpleadas").style.display = "none";
+      mostrarCargaStock();
+    }
+
+    function verStockPrivadoDesdeEmpleadas() {
+      volverAPanelEmpleadasDesdeVistaStock = true;
+      document.getElementById("panelEmpleadas").style.display = "none";
+      verStockPrivado();
+    }
+
+    function cerrarVistaStockPrivado() {
+      document.getElementById("stockAdminVista").style.display = "none";
+
+      if (volverAPanelEmpleadasDesdeVistaStock) {
+        volverAPanelEmpleadasDesdeVistaStock = false;
+        document.getElementById("panelEmpleadas").style.display = "flex";
+        prepararPanelVentasDia();
+      }
+    }
+
+    function cerrarVistaVentasPrivadas() {
+      document.getElementById("ventasDiaVista").style.display = "none";
+
+      if (volverAPanelEmpleadasDesdeVistaVentas) {
+        volverAPanelEmpleadasDesdeVistaVentas = false;
+        document.getElementById("panelEmpleadas").style.display = "flex";
+        prepararPanelVentasDia();
+      }
+    }
+
+    function listaHTMLDesdeLineas(texto) {
+      const items = texto
+        .split("\n")
+        .map(item => item.trim())
+        .filter(item => item !== "");
+
+      return items.map(item => `<li>${item}</li>`).join("");
+    }
+
+    function obtenerLineasDeLista(idLista) {
+      return Array.from(document.querySelectorAll(`#${idLista} li`))
+        .map(li => li.innerText)
+        .join("\n");
+    }
+
+    function escapeHTML(texto) {
+      return String(texto || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function formatearPrecio(valor) {
+      const numero = Number(valor) || 0;
+      return `$ ${numero.toLocaleString("es-AR")}`;
+    }
+
+    function obtenerFechaHoyId() {
+      const hoy = new Date();
+      const anio = hoy.getFullYear();
+      const mes = String(hoy.getMonth() + 1).padStart(2, "0");
+      const dia = String(hoy.getDate()).padStart(2, "0");
+      return `${anio}-${mes}-${dia}`;
+    }
+
+    function obtenerDatosCategoriasActuales() {
+      return {
+        cat1: {
+          titulo: document.getElementById("tituloCat1").innerText,
+          desc: document.getElementById("descCat1").innerText,
+          lista: Array.from(document.querySelectorAll("#listaCat1 li")).map(li => li.innerText)
+        },
+        cat2: {
+          titulo: document.getElementById("tituloCat2").innerText,
+          desc: document.getElementById("descCat2").innerText,
+          lista: Array.from(document.querySelectorAll("#listaCat2 li")).map(li => li.innerText)
+        },
+        cat3: {
+          titulo: document.getElementById("tituloCat3").innerText,
+          desc: document.getElementById("descCat3").innerText,
+          lista: Array.from(document.querySelectorAll("#listaCat3 li")).map(li => li.innerText)
+        },
+        cat4: {
+          titulo: document.getElementById("tituloCat4").innerText,
+          desc: document.getElementById("descCat4").innerText,
+          lista: Array.from(document.querySelectorAll("#listaCat4 li")).map(li => li.innerText)
+        }
+      };
+    }
+
+    function aplicarCategoriasEnPantalla(datos) {
+      if (!datos) return;
+
+      if (datos.cat1) {
+        document.getElementById("tituloCat1").innerText = datos.cat1.titulo || "";
+        document.getElementById("descCat1").innerText = datos.cat1.desc || "";
+        document.getElementById("listaCat1").innerHTML = (datos.cat1.lista || []).map(item => `<li>${item}</li>`).join("");
+      }
+
+      if (datos.cat2) {
+        document.getElementById("tituloCat2").innerText = datos.cat2.titulo || "";
+        document.getElementById("descCat2").innerText = datos.cat2.desc || "";
+        document.getElementById("listaCat2").innerHTML = (datos.cat2.lista || []).map(item => `<li>${item}</li>`).join("");
+      }
+
+      if (datos.cat3) {
+        document.getElementById("tituloCat3").innerText = datos.cat3.titulo || "";
+        document.getElementById("descCat3").innerText = datos.cat3.desc || "";
+        document.getElementById("listaCat3").innerHTML = (datos.cat3.lista || []).map(item => `<li>${item}</li>`).join("");
+      }
+
+      if (datos.cat4) {
+        document.getElementById("tituloCat4").innerText = datos.cat4.titulo || "";
+        document.getElementById("descCat4").innerText = datos.cat4.desc || "";
+        document.getElementById("listaCat4").innerHTML = (datos.cat4.lista || []).map(item => `<li>${item}</li>`).join("");
+      }
+    }
+
+    function guardarCategoriasLocal(datos) {
+      localStorage.setItem("categoriasKiosco", JSON.stringify(datos));
+    }
+
+    function cargarCategoriasGuardadas() {
+      const guardado = localStorage.getItem("categoriasKiosco");
+      if (!guardado) return;
+
+      const datos = JSON.parse(guardado);
+      aplicarCategoriasEnPantalla(datos);
+    }
+
+    function mostrarEditorCategorias() {
+      document.getElementById("adminOpciones").style.display = "none";
+
+      document.getElementById("tituloCat1Edit").value = document.getElementById("tituloCat1").innerText;
+      document.getElementById("descCat1Edit").value = document.getElementById("descCat1").innerText;
+      document.getElementById("listaCat1Edit").value = obtenerLineasDeLista("listaCat1");
+
+      document.getElementById("tituloCat2Edit").value = document.getElementById("tituloCat2").innerText;
+      document.getElementById("descCat2Edit").value = document.getElementById("descCat2").innerText;
+      document.getElementById("listaCat2Edit").value = obtenerLineasDeLista("listaCat2");
+
+      document.getElementById("tituloCat3Edit").value = document.getElementById("tituloCat3").innerText;
+      document.getElementById("descCat3Edit").value = document.getElementById("descCat3").innerText;
+      document.getElementById("listaCat3Edit").value = obtenerLineasDeLista("listaCat3");
+
+      document.getElementById("tituloCat4Edit").value = document.getElementById("tituloCat4").innerText;
+      document.getElementById("descCat4Edit").value = document.getElementById("descCat4").innerText;
+      document.getElementById("listaCat4Edit").value = obtenerLineasDeLista("listaCat4");
+
+      document.getElementById("panelCategorias").style.display = "flex";
+    }
+
+    function guardarCategoriasDesdeFormulario() {
+      document.getElementById("tituloCat1").innerText = document.getElementById("tituloCat1Edit").value.trim() || "Categoría 1";
+      document.getElementById("descCat1").innerText = document.getElementById("descCat1Edit").value.trim() || "";
+      document.getElementById("listaCat1").innerHTML = listaHTMLDesdeLineas(document.getElementById("listaCat1Edit").value);
+
+      document.getElementById("tituloCat2").innerText = document.getElementById("tituloCat2Edit").value.trim() || "Categoría 2";
+      document.getElementById("descCat2").innerText = document.getElementById("descCat2Edit").value.trim() || "";
+      document.getElementById("listaCat2").innerHTML = listaHTMLDesdeLineas(document.getElementById("listaCat2Edit").value);
+
+      document.getElementById("tituloCat3").innerText = document.getElementById("tituloCat3Edit").value.trim() || "Categoría 3";
+      document.getElementById("descCat3").innerText = document.getElementById("descCat3Edit").value.trim() || "";
+      document.getElementById("listaCat3").innerHTML = listaHTMLDesdeLineas(document.getElementById("listaCat3Edit").value);
+
+      document.getElementById("tituloCat4").innerText = document.getElementById("tituloCat4Edit").value.trim() || "Categoría 4";
+      document.getElementById("descCat4").innerText = document.getElementById("descCat4Edit").value.trim() || "";
+      document.getElementById("listaCat4").innerHTML = listaHTMLDesdeLineas(document.getElementById("listaCat4Edit").value);
+
+      const datos = obtenerDatosCategoriasActuales();
+      guardarCategoriasLocal(datos);
+
+      firestoreDB.collection("configuracion").doc("categorias").set(datos)
+        .then(() => console.log("✅ Categorías guardadas en Firebase"))
+        .catch((error) => console.error("❌ Error guardando categorías:", error));
+
+      document.getElementById("panelCategorias").style.display = "none";
+      document.getElementById("adminOpciones").style.display = "flex";
+      alert("Categorías guardadas correctamente");
+    }
+
+    function cargarLogoDesdeArchivo(event) {
+      const archivo = event.target.files[0];
+      if (!archivo) return;
+
+      const lector = new FileReader();
+      lector.onload = function(e) {
+        logoBase64Temporal = e.target.result;
+        mostrarVistaPreviaLogo(logoBase64Temporal);
+      };
+      lector.readAsDataURL(archivo);
+    }
+
+    function mostrarVistaPreviaLogo(base64) {
+      const vista = document.getElementById("vistaPreviaLogo");
+
+      if (!base64) {
+        vista.innerHTML = `<span style="color:#777;">Todavía no hay logo cargado</span>`;
+        return;
+      }
+
+      vista.innerHTML = `<img src="${base64}" alt="Vista previa logo">`;
+    }
+
+    function renderizarVisualKiosco(datos) {
+      const logoImg = document.getElementById("heroLogoImg");
+      const logoPlaceholder = document.getElementById("heroLogoPlaceholder");
+      const logo = datos?.logo || "";
+
+      if (logo) {
+        logoImg.src = logo;
+        logoImg.style.display = "block";
+        logoPlaceholder.style.display = "none";
+      } else {
+        logoImg.style.display = "none";
+        logoImg.src = "";
+        logoPlaceholder.style.display = "block";
+      }
+    }
+
+    function mostrarEditorLogoFotos() {
+      document.getElementById("adminOpciones").style.display = "none";
+      document.getElementById("panelLogoFotos").style.display = "flex";
+
+      const guardado = localStorage.getItem("visualKiosco");
+      const datos = guardado ? JSON.parse(guardado) : {};
+
+      logoBase64Temporal = datos.logo || "";
+      mostrarVistaPreviaLogo(logoBase64Temporal);
+    }
+
+    function guardarLogoFotos() {
+      const datos = {
+        logo: logoBase64Temporal || ""
+      };
+
+      localStorage.setItem("visualKiosco", JSON.stringify(datos));
+      renderizarVisualKiosco(datos);
+
+      firestoreDB.collection("configuracion").doc("visualKiosco").set(datos)
+        .then(() => console.log("✅ Logo guardado en Firebase"))
+        .catch((error) => console.error("❌ Error guardando logo:", error));
+
+      document.getElementById("panelLogoFotos").style.display = "none";
+      document.getElementById("adminOpciones").style.display = "flex";
+      alert("Logo guardado correctamente");
+    }
+
+    function cargarVisualGuardado() {
+      const guardado = localStorage.getItem("visualKiosco");
+      if (!guardado) {
+        renderizarVisualKiosco({});
+        return;
+      }
+
+      renderizarVisualKiosco(JSON.parse(guardado));
+    }
+
+
+    function actualizarPreviewProductoDia(contenedorPreview, imagenBase64) {
+      if (!contenedorPreview) return;
+
+      if (imagenBase64) {
+        contenedorPreview.innerHTML = `<img src="${imagenBase64}" alt="Vista previa del producto">`;
+      } else {
+        contenedorPreview.innerHTML = `<span>Sin foto cargada</span>`;
+      }
+    }
+
+    function cargarImagenProductoDia(input) {
+      const archivo = input.files[0];
+      if (!archivo) return;
+
+      const fila = input.closest(".producto-dia-fila");
+      const hidden = fila.querySelector(".producto-dia-imagen-base64");
+      const preview = fila.querySelector(".producto-dia-preview-box");
+
+      const lector = new FileReader();
+      lector.onload = function(e) {
+        hidden.value = e.target.result;
+        actualizarPreviewProductoDia(preview, e.target.result);
+      };
+      lector.readAsDataURL(archivo);
+    }
+
+    function agregarFilaProductoDia(nombre = "", precio = "", detalle = "", imagen = "") {
+      const contenedor = document.getElementById("productosDiaFilas");
+      const filasActuales = contenedor.querySelectorAll(".producto-dia-fila").length;
+
+      if (filasActuales >= 10) {
+        alert("Solo podés cargar hasta 10 productos del día.");
+        return;
+      }
+
+      const fila = document.createElement("div");
+      fila.className = "producto-dia-fila";
+
+      fila.innerHTML = `
+        <div class="producto-dia-inputs">
+          <input type="text" class="producto-dia-nombre" placeholder="Producto" value="${escapeHTML(nombre)}">
+          <input type="number" class="producto-dia-precio-input" placeholder="Precio" value="${precio}">
+          <textarea class="producto-dia-detalle-input" placeholder="Detalle breve">${escapeHTML(detalle)}</textarea>
+        </div>
+        <div class="producto-dia-foto-box">
+          <div>
+            <input type="file" accept="image/*" onchange="cargarImagenProductoDia(this)">
+            <input type="hidden" class="producto-dia-imagen-base64" value="${escapeHTML(imagen)}">
+          </div>
+          <div class="producto-dia-preview-box"></div>
+        </div>
+        <button type="button" class="btn-eliminar-fila" onclick="eliminarFilaProductoDia(this)">X</button>
+      `;
+
+      contenedor.appendChild(fila);
+      actualizarPreviewProductoDia(fila.querySelector(".producto-dia-preview-box"), imagen);
+    }
+
+    function eliminarFilaProductoDia(boton) {
+      boton.closest(".producto-dia-fila").remove();
+
+      const filas = document.querySelectorAll(".producto-dia-fila");
+      if (filas.length === 0) {
+        agregarFilaProductoDia();
+      }
+    }
+
+    function mostrarEditorProductosDia() {
+      document.getElementById("adminOpciones").style.display = "none";
+      document.getElementById("panelProductosDia").style.display = "flex";
+
+      const guardado = localStorage.getItem("productosDiaKiosco");
+      const productos = guardado ? JSON.parse(guardado) : [];
+
+      const contenedor = document.getElementById("productosDiaFilas");
+      contenedor.innerHTML = "";
+
+      if (Array.isArray(productos) && productos.length > 0) {
+        productos.slice(0, 10).forEach(producto => {
+          agregarFilaProductoDia(
+            producto.nombre || "",
+            producto.precio || "",
+            producto.detalle || "",
+            producto.imagen || ""
+          );
+        });
+      } else {
+        agregarFilaProductoDia();
+      }
+    }
+function renderizarProductosDia(productos) {
+  const contenedor = document.getElementById("productosDiaPublicos");
+
+  if (!Array.isArray(productos) || productos.length === 0) {
+    contenedor.innerHTML = `
+      <div class="producto-dia-card">
+        <span class="etiqueta">Hoy</span>
+        <div class="producto-dia-sin-imagen">Acá se van a mostrar los productos del día con foto, detalle y precio.</div>
+        <h3>Producto del día</h3>
+        <p class="producto-dia-detalle">Acá se van a mostrar los productos con sus precios actualizados.</p>
+        <div class="producto-dia-precio">$ 0</div>
+      </div>
+    `;
+    return;
+  }
+
+  contenedor.innerHTML = productos.map(producto => `
+    <div class="producto-dia-card">
+      <span class="etiqueta">Disponible</span>
+      ${producto.imagen ? `
+        <div class="producto-dia-imagen">
+          <img src="${producto.imagen}" alt="${escapeHTML(producto.nombre || "Producto")}">
+        </div>
+      ` : `<div class="producto-dia-sin-imagen">Sin foto cargada</div>`}
+      <h3>${escapeHTML(producto.nombre || "Producto")}</h3>
+      <p class="producto-dia-detalle">${escapeHTML(producto.detalle || "")}</p>
+      <div class="producto-dia-precio">${formatearPrecio(producto.precio || 0)}</div>
+    </div>
+  `).join("");
+}
+
+       function guardarProductosDia() {
+      const filas = document.querySelectorAll(".producto-dia-fila");
+      const productos = [];
+
+      filas.forEach(fila => {
+        const nombre = fila.querySelector(".producto-dia-nombre").value.trim();
+        const precio = Number(fila.querySelector(".producto-dia-precio-input").value.trim());
+        const detalle = fila.querySelector(".producto-dia-detalle-input").value.trim();
+        const imagen = fila.querySelector(".producto-dia-imagen-base64").value.trim();
+
+        if (nombre !== "" && !isNaN(precio)) {
+          productos.push({
+            nombre,
+            precio,
+            detalle,
+            imagen
+          });
+        }
+      });
+
+      if (productos.length > 10) {
+        alert("Solo podés guardar hasta 10 productos del día.");
+        return;
+      }
+
+      localStorage.setItem("productosDiaKiosco", JSON.stringify(productos));
+      renderizarProductosDia(productos);
+
+      firestoreDB.collection("configuracion").doc("productosDiaKiosco").set({
+        productos
+      })
+      .then(() => console.log("✅ Productos del día guardados"))
+      .catch((error) => console.error("❌ Error guardando productos del día:", error));
+
+      document.getElementById("panelProductosDia").style.display = "none";
+      document.getElementById("adminOpciones").style.display = "flex";
+      alert("Productos del día guardados correctamente");
+    }
+
+    function cargarProductosDiaGuardados() {
+      const guardado = localStorage.getItem("productosDiaKiosco");
+      if (!guardado) {
+        renderizarProductosDia([]);
+        return;
+      }
+
+      renderizarProductosDia(JSON.parse(guardado));
+    }
+
+    function agregarFilaPromo(etiqueta = "", titulo = "", descripcion = "") {
+      const contenedor = document.getElementById("promosFilas");
+
+      const fila = document.createElement("div");
+      fila.className = "promo-fila";
+
+      fila.innerHTML = `
+        <input type="text" class="promo-etiqueta" placeholder="Etiqueta" value="${etiqueta}">
+        <input type="text" class="promo-titulo" placeholder="Título de la promo" value="${titulo}">
+        <textarea class="promo-descripcion" placeholder="Descripción de la promo">${descripcion}</textarea>
+        <button type="button" class="btn-eliminar-fila" onclick="eliminarFilaPromo(this)">X</button>
+      `;
+
+      contenedor.appendChild(fila);
+    }
+
+    function eliminarFilaPromo(boton) {
+      boton.closest(".promo-fila").remove();
+
+      const filas = document.querySelectorAll(".promo-fila");
+      if (filas.length === 0) {
+        agregarFilaPromo();
+      }
+    }
+
+    function renderizarPromociones(promos) {
+      const seccion = document.getElementById("seccionDestacados");
+
+      if (!Array.isArray(promos) || promos.length === 0) {
+        seccion.innerHTML = `
+          <div class="destacado-card">
+            <span class="etiqueta">Destacado</span>
+            <h3>Combo merienda</h3>
+            <p>Ideal para mostrar un combo o una promoción elegida por la dueña del kiosco.</p>
+            <p>Ejemplo: alfajor + bebida + golosina.</p>
+          </div>
+
+          <div class="destacado-card">
+            <span class="etiqueta">Temporada</span>
+            <h3>Especial escolar</h3>
+            <p>Perfecto para destacar productos útiles en épocas de clases o promociones de librería.</p>
+          </div>
+
+          <div class="destacado-card">
+            <span class="etiqueta">Recomendado</span>
+            <h3>Regalo rápido</h3>
+            <p>Espacio pensado para mostrar un producto o combo que se venda mucho y convenga remarcar.</p>
+          </div>
+        `;
+        return;
+      }
+
+      seccion.innerHTML = promos
+        .map(promo => `
+          <div class="destacado-card">
+            <span class="etiqueta">${escapeHTML(promo.etiqueta || "Promo")}</span>
+            <h3>${escapeHTML(promo.titulo || "Promoción")}</h3>
+            <p>${escapeHTML(promo.descripcion || "")}</p>
+          </div>
+        `)
+        .join("");
+    }
+
+    function mostrarEditorPromociones() {
+      document.getElementById("adminOpciones").style.display = "none";
+      document.getElementById("panelPromociones").style.display = "flex";
+
+      const guardado = localStorage.getItem("promocionesKiosco");
+      const promos = guardado ? JSON.parse(guardado) : [];
+
+      const contenedor = document.getElementById("promosFilas");
+      contenedor.innerHTML = "";
+
+      if (Array.isArray(promos) && promos.length > 0) {
+        promos.forEach(promo => {
+          agregarFilaPromo(
+            promo.etiqueta || "",
+            promo.titulo || "",
+            promo.descripcion || ""
+          );
+        });
+      } else {
+        agregarFilaPromo();
+      }
+    }
+
+    function guardarPromociones() {
+      const filas = document.querySelectorAll(".promo-fila");
+      const promos = [];
+
+      filas.forEach(fila => {
+        const etiqueta = fila.querySelector(".promo-etiqueta").value.trim();
+        const titulo = fila.querySelector(".promo-titulo").value.trim();
+        const descripcion = fila.querySelector(".promo-descripcion").value.trim();
+
+        if (titulo !== "" || descripcion !== "" || etiqueta !== "") {
+          promos.push({
+            etiqueta: etiqueta || "Promo",
+            titulo: titulo || "Promoción",
+            descripcion: descripcion || ""
+          });
+        }
+      });
+
+      localStorage.setItem("promocionesKiosco", JSON.stringify(promos));
+      renderizarPromociones(promos);
+
+      firestoreDB.collection("configuracion").doc("promocionesKiosco").set({
+        promociones: promos
+      })
+      .then(() => console.log("✅ Promociones guardadas"))
+      .catch((error) => console.error("❌ Error guardando promociones:", error));
+
+      document.getElementById("panelPromociones").style.display = "none";
+      document.getElementById("adminOpciones").style.display = "flex";
+      alert("Promociones guardadas correctamente");
+    }
+
+    function cargarPromocionesGuardadas() {
+      const guardado = localStorage.getItem("promocionesKiosco");
+      if (!guardado) {
+        renderizarPromociones([]);
+        return;
+      }
+
+      renderizarPromociones(JSON.parse(guardado));
+    }
+
+    function obtenerClaveStock(nombre, marca) {
+      return `${String(nombre || "").trim()}||${String(marca || "").trim()}`;
+    }
+
+    function obtenerStockActualDesdeLocal() {
+      const guardado = localStorage.getItem("stockKiosco");
+      if (!guardado) return {};
+      try {
+        return JSON.parse(guardado) || {};
+      } catch (error) {
+        console.error("❌ Error leyendo stock local:", error);
+        return {};
+      }
+    }
+
+    function obtenerListaStockOrdenada() {
+      const stock = obtenerStockActualDesdeLocal();
+      return Object.keys(stock)
+        .map(clave => ({
+          clave,
+          ...stock[clave]
+        }))
+        .sort((a, b) => {
+          const textoA = `${a.nombre || ""} ${a.marca || ""}`.toLowerCase();
+          const textoB = `${b.nombre || ""} ${b.marca || ""}`.toLowerCase();
+          return textoA.localeCompare(textoB, "es");
+        });
+    }
+
+    function construirOpcionesStockHTML(claveSeleccionada = "") {
+      const lista = obtenerListaStockOrdenada();
+
+      if (lista.length === 0) {
+        return `<option value="">No hay stock cargado</option>`;
+      }
+
+      const opciones = ['<option value="">Seleccionar producto</option>'];
+
+      lista.forEach(item => {
+        const selected = item.clave === claveSeleccionada ? "selected" : "";
+        opciones.push(`
+          <option value="${escapeHTML(item.clave)}" ${selected}>
+            ${escapeHTML(item.nombre)} - ${escapeHTML(item.marca)} (${Number(item.totalUnidades || 0)} u.)
+          </option>
+        `);
+      });
+
+      return opciones.join("");
+    }
+
+    function actualizarPreviewTotalStock(fila) {
+      if (!fila) return;
+      const cantidadBultos = parseInt(fila.querySelector(".stock-cantidad").value.trim(), 10);
+      const unidadesPorBulto = parseInt(fila.querySelector(".stock-unidades").value.trim(), 10);
+      const preview = fila.querySelector(".stock-total-preview");
+
+      if (isNaN(cantidadBultos) || isNaN(unidadesPorBulto)) {
+        preview.innerHTML = "Total unidades: 0";
+        return;
+      }
+
+      preview.innerHTML = `Total unidades: <strong>${cantidadBultos * unidadesPorBulto}</strong>`;
+    }
+
+    function agregarFilaStock(nombre = "", marca = "", tipoBulto = "", cantidadBultos = "", unidadesPorBulto = "", precioUnitario = "") {
+  const contenedor = document.getElementById("stockFilas");
+
+  const fila = document.createElement("div");
+  fila.className = "stock-fila";
+
+  const cantidadNormalizada = cantidadBultos !== "" ? Number(cantidadBultos) : "";
+  const unidadesNormalizadas = unidadesPorBulto !== "" ? Number(unidadesPorBulto) : "";
+  const precioNormalizado = precioUnitario !== "" ? Number(precioUnitario) : "";
+  const totalInicial = Number(cantidadBultos || 0) * Number(unidadesPorBulto || 0);
+
+  fila.innerHTML = `
+    <input type="text" class="stock-nombre" placeholder="Producto" value="${escapeHTML(nombre)}">
+    <input type="text" class="stock-marca" placeholder="Marca" value="${escapeHTML(marca)}">
+    <input type="text" class="stock-tipo" placeholder="Tipo de bulto" value="${escapeHTML(tipoBulto)}">
+    <input type="number" class="stock-cantidad" placeholder="Bultos" value="${cantidadNormalizada}">
+    <input type="number" class="stock-unidades" placeholder="Unidades por bulto" value="${unidadesNormalizadas}">
+    <input type="number" class="stock-precio-unitario" placeholder="Precio unitario" value="${precioNormalizado}">
+    <div class="stock-total-preview">Total unidades: <strong>${totalInicial}</strong></div>
+    <button type="button" class="btn-eliminar-fila" onclick="eliminarFilaStock(this)">X</button>
+  `;
+
+  const inputCantidad = fila.querySelector(".stock-cantidad");
+  const inputUnidades = fila.querySelector(".stock-unidades");
+  inputCantidad.addEventListener("input", () => actualizarPreviewTotalStock(fila));
+  inputUnidades.addEventListener("input", () => actualizarPreviewTotalStock(fila));
+
+  contenedor.appendChild(fila);
+  actualizarPreviewTotalStock(fila);
+}   function eliminarFilaStock(boton) {
+      boton.closest(".stock-fila").remove();
+
+      const filas = document.querySelectorAll(".stock-fila");
+      if (filas.length === 0) {
+        agregarFilaStock();
+      }
+    }
+
+    function cargarFilasStockDesdeObjeto(stock) {
+      const contenedor = document.getElementById("stockFilas");
+      contenedor.innerHTML = "";
+
+      const productos = Object.keys(stock || {});
+      if (productos.length === 0) {
+        agregarFilaStock();
+        return;
+      }
+
+      productos.forEach(clave => {
+        const datos = stock[clave];
+        agregarFilaStock(
+  datos.nombre || "",
+  datos.marca || "",
+  datos.tipoBulto || "",
+  datos.cantidadBultos || "",
+  datos.unidadesPorBulto || "",
+  datos.precioUnitario || ""
+);
+      });
+    }
+
+    function mostrarCargaStock() {
+      document.getElementById("panelStock").style.display = "flex";
+      document.getElementById("adminOpciones").style.display = "none";
+
+      const stockActual = localStorage.getItem("stockKiosco");
+      if (stockActual) {
+        cargarFilasStockDesdeObjeto(JSON.parse(stockActual));
+      } else {
+        cargarFilasStockDesdeObjeto({});
+      }
+    }
+
+    function guardarStockMasivo() {
+      const filas = document.querySelectorAll(".stock-fila");
+      const stock = {};
+
+      filas.forEach(fila => {
+       const nombre = fila.querySelector(".stock-nombre").value.trim();
+const marca = fila.querySelector(".stock-marca").value.trim();
+const tipoBulto = fila.querySelector(".stock-tipo").value.trim();
+const cantidadBultos = parseInt(fila.querySelector(".stock-cantidad").value.trim(), 10);
+const unidadesPorBulto = parseInt(fila.querySelector(".stock-unidades").value.trim(), 10);
+const precioUnitario = Number(fila.querySelector(".stock-precio-unitario").value.trim());        
+
+ if (
+          nombre !== "" &&
+          marca !== "" &&
+          tipoBulto !== "" &&
+          !isNaN(cantidadBultos) &&
+          !isNaN(unidadesPorBulto)
+        ) {
+          const clave = obtenerClaveStock(nombre, marca);
+          const totalUnidadesFila = cantidadBultos * unidadesPorBulto;
+
+          if (stock[clave]) {
+            stock[clave].cantidadBultos += cantidadBultos;
+            stock[clave].totalUnidades += totalUnidadesFila;
+          } else {
+            stock[clave] = {
+  nombre,
+  marca,
+  tipoBulto,
+  cantidadBultos,
+  unidadesPorBulto,
+  precioUnitario: !isNaN(precioUnitario) ? precioUnitario : 0,
+  totalUnidades: totalUnidadesFila
+};
+          }
+        }
+      });
+
+      if (Object.keys(stock).length === 0) {
+        alert("Cargá al menos un producto válido.");
+        return;
+      }
+
+      localStorage.setItem("stockKiosco", JSON.stringify(stock));
+
+      firestoreDB.collection("stock").doc("actual").set({
+        productos: stock,
+        actualizadoEn: new Date().toISOString()
+      })
+      .then(() => console.log("✅ Stock guardado"))
+      .catch((error) => console.error("❌ Error Firebase stock:", error));
+
+      renderizarStock(stock);
+      document.getElementById("panelStock").style.display = "none";
+           alert("Stock guardado correctamente");
+    }
+
+    function renderizarStock(stock) {
+      const contenedor = document.getElementById("listaStockAdmin");
+      const seccion = document.getElementById("stockAdminVista");
+
+      let html = "";
+
+      for (const clave in stock) {
+        const datos = stock[clave];
+
+        html += `
+          <div class="stock-item">
+            <strong>${escapeHTML(datos.nombre)} (${escapeHTML(datos.marca)})</strong><br>
+            ${datos.cantidadBultos} ${escapeHTML(datos.tipoBulto)} de ${datos.unidadesPorBulto} unidades
+            = <strong>${datos.totalUnidades} unidades totales</strong>
+          </div>
+        `;
+      }
+
+      contenedor.innerHTML = html || "<p>No hay stock cargado todavía.</p>";
+
+      if (modoAdminActivo || volverAPanelEmpleadasDesdeVistaStock) {
+        seccion.style.display = "block";
+      } else {
+        seccion.style.display = "none";
+      }
+    }
+
+    function mostrarStockGuardado() {
+      const guardado = localStorage.getItem("stockKiosco");
+
+      if (!guardado) {
+        renderizarStock({});
+        return;
+      }
+
+      const stock = JSON.parse(guardado);
+      renderizarStock(stock);
+    }
+
+    function verStockPrivado() {
+      document.getElementById("adminOpciones").style.display = "none";
+      document.getElementById("stockAdminVista").style.display = "block";
+      document.getElementById("btnVolverDesdeStockPrivado").style.display = volverAPanelEmpleadasDesdeVistaStock ? "inline-flex" : "none";
+      mostrarStockGuardado();
+
+      window.scrollTo({
+        top: document.getElementById("stockAdminVista").offsetTop - 20,
+        behavior: "smooth"
+      });
+    }
+
+  function actualizarInfoFilaVenta(fila) {
+  if (!fila) return;
+
+  const select = fila.querySelector(".venta-producto-select");
+  const info = fila.querySelector(".venta-info-stock");
+  const stock = obtenerStockActualDesdeLocal();
+  const clave = select.value;
+
+  if (!clave || !stock[clave]) {
+    info.classList.add("vacio");
+    info.innerHTML = "Elegí un producto del stock";
+    return;
+  }
+
+  const item = stock[clave];
+  info.classList.remove("vacio");
+  info.innerHTML = `
+    <strong>${escapeHTML(item.nombre)}</strong> (${escapeHTML(item.marca)})<br>
+    Disponible: <strong>${Number(item.totalUnidades || 0)}</strong> u. | ${escapeHTML(item.tipoBulto || "")}
+    <br>
+    Precio unitario sugerido: <strong>${formatearPrecio(item.precioUnitario || 0)}</strong>
+  `;
+}
+
+function autocompletarPrecioVenta(fila) {
+  if (!fila) return;
+
+  const select = fila.querySelector(".venta-producto-select");
+  const inputCantidad = fila.querySelector(".venta-cantidad");
+  const inputPrecio = fila.querySelector(".venta-precio");
+
+  const stock = obtenerStockActualDesdeLocal();
+  const clave = select.value;
+  const cantidad = Number(inputCantidad.value || 0);
+
+  if (!clave || !stock[clave]) {
+    inputPrecio.value = "";
+    return;
+  }
+
+  const item = stock[clave];
+  const precioUnitario = Number(item.precioUnitario || 0);
+
+  if (precioUnitario > 0 && cantidad > 0) {
+    inputPrecio.value = precioUnitario * cantidad;
+  } else if (cantidad <= 0) {
+    inputPrecio.value = "";
+  }
+}
+
+function refrescarSelectoresVentas() {
+  const filas = document.querySelectorAll(".venta-dia-fila");
+
+  filas.forEach(fila => {
+    const select = fila.querySelector(".venta-producto-select");
+    const valorActual = select.value;
+    select.innerHTML = construirOpcionesStockHTML(valorActual);
+    actualizarInfoFilaVenta(fila);
+    autocompletarPrecioVenta(fila);
+  });
+}
+
+function agregarFilaVentaDia(stockKey = "", cantidad = "", precio = "") {
+  const contenedor = document.getElementById("ventasDiaFilas");
+
+  const fila = document.createElement("div");
+  fila.className = "venta-dia-fila";
+
+  fila.innerHTML = `
+    <select class="venta-producto-select">${construirOpcionesStockHTML(stockKey)}</select>
+    <div class="venta-info-stock vacio">Elegí un producto del stock</div>
+    <input type="number" class="venta-cantidad" placeholder="Cantidad vendida" value="${cantidad}">
+    <input type="number" class="venta-precio" placeholder="Precio total" value="${precio}" readonly>
+    <button type="button" class="btn-eliminar-fila" onclick="eliminarFilaVentaDia(this)">X</button>
+  `;
+
+  const select = fila.querySelector(".venta-producto-select");
+  const inputCantidad = fila.querySelector(".venta-cantidad");
+
+  select.addEventListener("change", () => {
+    actualizarInfoFilaVenta(fila);
+    autocompletarPrecioVenta(fila);
+  });
+
+  inputCantidad.addEventListener("input", () => {
+    autocompletarPrecioVenta(fila);
+  });
+
+  contenedor.appendChild(fila);
+  actualizarInfoFilaVenta(fila);
+  autocompletarPrecioVenta(fila);
+}
+    function eliminarFilaVentaDia(boton) {
+      boton.closest(".venta-dia-fila").remove();
+
+      const filas = document.querySelectorAll(".venta-dia-fila");
+      if (filas.length === 0) {
+        agregarFilaVentaDia();
+      }
+    }
+
+    function prepararPanelVentasDia() {
+      const contenedor = document.getElementById("ventasDiaFilas");
+      contenedor.innerHTML = "";
+      agregarFilaVentaDia();
+    }
+
+    function renderizarVentasDia(datos) {
+      const contenedor = document.getElementById("listaVentasDia");
+      const total = document.getElementById("totalVentasDia");
+
+      const ventas = Array.isArray(datos?.ventas) ? datos.ventas : [];
+      const totalCalculado = Number(datos?.total || 0);
+
+      if (ventas.length === 0) {
+        contenedor.innerHTML = "<p>No hay ventas cargadas hoy.</p>";
+        total.innerText = "Total del día: $ 0";
+        return;
+      }
+
+      contenedor.innerHTML = ventas.map(venta => `
+        <div class="venta-item">
+          <strong>${escapeHTML(venta.producto || "")}</strong>
+          ${venta.marca ? `(${escapeHTML(venta.marca)})` : ""}
+          <br>
+          Cantidad vendida: <strong>${Number(venta.cantidad || 0)}</strong>
+          ${venta.precioUnitario ? `| Precio unitario aprox.: <strong>${formatearPrecio(venta.precioUnitario)}</strong>` : ""}
+          <br>
+          <strong>${formatearPrecio(venta.precio || 0)}</strong>
+        </div>
+      `).join("");
+
+      total.innerText = `Total del día: ${formatearPrecio(totalCalculado)}`;
+    }
+
+    function verVentasPrivadas() {
+      volverAPanelEmpleadasDesdeVistaVentas = true;
+      document.getElementById("ventasDiaVista").style.display = "block";
+      document.getElementById("btnVolverDesdeVentasPrivadas").style.display = "inline-flex";
+
+      window.scrollTo({
+        top: document.getElementById("ventasDiaVista").offsetTop - 20,
+        behavior: "smooth"
+      });
+    }
+
+    function guardarVentasDia() {
+      const filas = document.querySelectorAll(".venta-dia-fila");
+      const nuevasVentas = [];
+
+      filas.forEach(fila => {
+        const stockKey = fila.querySelector(".venta-producto-select").value.trim();
+        const cantidad = Number(fila.querySelector(".venta-cantidad").value.trim());
+        const precio = Number(fila.querySelector(".venta-precio").value.trim());
+
+        if (stockKey !== "" && !isNaN(cantidad) && cantidad > 0 && !isNaN(precio) && precio >= 0) {
+          nuevasVentas.push({
+            stockKey,
+            cantidad,
+            precio,
+            fechaHora: new Date().toISOString()
+          });
+        }
+      });
+
+      if (nuevasVentas.length === 0) {
+        alert("Cargá al menos una venta válida.");
+        return;
+      }
+
+      const fechaId = obtenerFechaHoyId();
+      const refVentas = firestoreDB.collection("ventasDelDia").doc(fechaId);
+      const refStock = firestoreDB.collection("stock").doc("actual");
+
+      firestoreDB.runTransaction(async (transaction) => {
+        const [docVentas, docStock] = await Promise.all([
+          transaction.get(refVentas),
+          transaction.get(refStock)
+        ]);
+
+        const stockActual = docStock.exists && docStock.data().productos ? { ...docStock.data().productos } : {};
+
+        if (Object.keys(stockActual).length === 0) {
+          throw new Error("No hay stock cargado.");
+        }
+
+        const ventasPreparadas = nuevasVentas.map(venta => {
+          const itemStock = stockActual[venta.stockKey];
+
+          if (!itemStock) {
+            throw new Error("Uno de los productos ya no existe en stock.");
+          }
+
+          const disponible = Number(itemStock.totalUnidades || 0);
+          const cantidadVendida = Number(venta.cantidad || 0);
+
+          if (cantidadVendida > disponible) {
+            throw new Error(`Stock insuficiente para ${itemStock.nombre} (${itemStock.marca}). Disponible: ${disponible}.`);
+          }
+
+          stockActual[venta.stockKey] = {
+            ...itemStock,
+            totalUnidades: disponible - cantidadVendida
+          };
+
+          return {
+            stockKey: venta.stockKey,
+            producto: itemStock.nombre || "",
+            marca: itemStock.marca || "",
+            tipoBulto: itemStock.tipoBulto || "",
+            cantidad: cantidadVendida,
+            precio: Number(venta.precio || 0),
+            precioUnitario: cantidadVendida > 0 ? Number(venta.precio || 0) / cantidadVendida : 0,
+            fechaHora: venta.fechaHora
+          };
+        });
+
+        const ventasActuales = docVentas.exists && Array.isArray(docVentas.data().ventas) ? docVentas.data().ventas : [];
+        const totalActual = docVentas.exists ? Number(docVentas.data().total || 0) : 0;
+
+        const ventasActualizadas = ventasActuales.concat(ventasPreparadas);
+        const sumaNueva = ventasPreparadas.reduce((acc, venta) => acc + Number(venta.precio || 0), 0);
+        const totalActualizado = totalActual + sumaNueva;
+
+        transaction.set(refVentas, {
+          fecha: fechaId,
+          ventas: ventasActualizadas,
+          total: totalActualizado,
+          actualizadoEn: new Date().toISOString()
+        });
+
+        transaction.set(refStock, {
+          productos: stockActual,
+          actualizadoEn: new Date().toISOString()
+        });
+      })
+      .then(() => {
+        prepararPanelVentasDia();
+        alert("Ventas cargadas correctamente");
+      })
+      .catch((error) => {
+        console.error("❌ Error guardando ventas del día:", error);
+        alert(error.message || "Error al guardar las ventas");
+      });
+    }
+
+    function vaciarVentasDelDia() {
+      const fechaId = obtenerFechaHoyId();
+
+      firestoreDB.collection("ventasDelDia").doc(fechaId).set({
+        fecha: fechaId,
+        ventas: [],
+        total: 0,
+        actualizadoEn: new Date().toISOString()
+      })
+      .then(() => {
+        renderizarVentasDia({ ventas: [], total: 0 });
+        alert("Se vació el registro del día");
+      })
+      .catch((error) => {
+        console.error("❌ Error vaciando ventas:", error);
+        alert("No se pudo vaciar el día");
+      });
+    }
+
+    function suscribirStockTiempoReal() {
+      if (unsubscribeStock) {
+        unsubscribeStock();
+      }
+
+      unsubscribeStock = firestoreDB.collection("stock").doc("actual").onSnapshot((doc) => {
+        if (doc.exists && doc.data().productos) {
+          const stockFirebase = doc.data().productos;
+          localStorage.setItem("stockKiosco", JSON.stringify(stockFirebase));
+          renderizarStock(stockFirebase);
+          refrescarSelectoresVentas();
+        } else {
+          mostrarStockGuardado();
+        }
+      }, (error) => {
+        console.error("❌ Error tiempo real stock:", error);
+        mostrarStockGuardado();
+      });
+    }
+
+    function suscribirCategoriasTiempoReal() {
+      if (unsubscribeCategorias) {
+        unsubscribeCategorias();
+      }
+
+      unsubscribeCategorias = firestoreDB.collection("configuracion").doc("categorias").onSnapshot((doc) => {
+        if (doc.exists) {
+          const datos = doc.data();
+          guardarCategoriasLocal(datos);
+          aplicarCategoriasEnPantalla(datos);
+        } else {
+          cargarCategoriasGuardadas();
+        }
+      }, (error) => {
+        console.error("❌ Error tiempo real categorías:", error);
+        cargarCategoriasGuardadas();
+      });
+    }
+
+    function suscribirVisualTiempoReal() {
+      if (unsubscribeVisual) {
+        unsubscribeVisual();
+      }
+
+      unsubscribeVisual = firestoreDB.collection("configuracion").doc("visualKiosco").onSnapshot((doc) => {
+        if (doc.exists) {
+          const datos = doc.data();
+          localStorage.setItem("visualKiosco", JSON.stringify(datos));
+          renderizarVisualKiosco(datos);
+        } else {
+          cargarVisualGuardado();
+        }
+      }, (error) => {
+        console.error("❌ Error tiempo real visual kiosco:", error);
+        cargarVisualGuardado();
+      });
+    }
+
+    function suscribirPromocionesTiempoReal() {
+      if (unsubscribePromos) {
+        unsubscribePromos();
+      }
+
+      unsubscribePromos = firestoreDB.collection("configuracion").doc("promocionesKiosco").onSnapshot((doc) => {
+        if (doc.exists && Array.isArray(doc.data().promociones)) {
+          const promos = doc.data().promociones;
+          localStorage.setItem("promocionesKiosco", JSON.stringify(promos));
+          renderizarPromociones(promos);
+        } else {
+          cargarPromocionesGuardadas();
+        }
+      }, (error) => {
+        console.error("❌ Error tiempo real promociones:", error);
+        cargarPromocionesGuardadas();
+      });
+    }
+
+    function suscribirProductosDiaTiempoReal() {
+      if (unsubscribeProductosDia) {
+        unsubscribeProductosDia();
+      }
+
+      unsubscribeProductosDia = firestoreDB.collection("configuracion").doc("productosDiaKiosco").onSnapshot((doc) => {
+        if (doc.exists && Array.isArray(doc.data().productos)) {
+          const productos = doc.data().productos;
+          localStorage.setItem("productosDiaKiosco", JSON.stringify(productos));
+          renderizarProductosDia(productos);
+        } else {
+          cargarProductosDiaGuardados();
+        }
+      }, (error) => {
+        console.error("❌ Error tiempo real productos del día:", error);
+        cargarProductosDiaGuardados();
+      });
+    }
+
+    function suscribirVentasDiaTiempoReal() {
+      if (unsubscribeVentasDia) {
+        unsubscribeVentasDia();
+      }
+
+      const fechaId = obtenerFechaHoyId();
+
+      unsubscribeVentasDia = firestoreDB.collection("ventasDelDia").doc(fechaId).onSnapshot((doc) => {
+        if (doc.exists) {
+          renderizarVentasDia(doc.data());
+        } else {
+          renderizarVentasDia({ ventas: [], total: 0 });
+        }
+      }, (error) => {
+        console.error("❌ Error tiempo real ventas del día:", error);
+        renderizarVentasDia({ ventas: [], total: 0 });
+      });
+    }
+
+    cargarCategoriasGuardadas();
+    mostrarStockGuardado();
+    cargarVisualGuardado();
+    cargarPromocionesGuardadas();
+    cargarProductosDiaGuardados();
+
+    suscribirCategoriasTiempoReal();
+    suscribirStockTiempoReal();
+    suscribirVisualTiempoReal();
+    suscribirPromocionesTiempoReal();
+    suscribirProductosDiaTiempoReal();
+    suscribirVentasDiaTiempoReal();
+
+  </script>
+</body>
+</html>
